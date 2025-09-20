@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Amiel - A Keshi Themed Message</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+min-height: 100vh; display: flex; flex-direction: column;
+justify-content: center; align-items: center; color: #fff;
+padding: 20px; overflow-x: hidden;
+}
+header { text-align: center; margin-bottom: 30px; opacity: 0; animation: fadeIn 2s forwards 1s; }
+h1 { font-weight: 300; font-size: 2.2rem; letter-spacing: 2px; margin-bottom: 10px; color: #f5f5f5;
+text-shadow: 0 0 10px rgba(255, 255, 255, 0.3); }
+.scroll-container { position: relative; width: 100%; max-width: 500px; margin: 0 auto; perspective: 1000px; }
+.scroll { position: relative; background: linear-gradient(to bottom, #e6d3b8 0%, #d6c2a3 100%);
+border: 2px solid #b89f7a; border-radius: 12px; padding: 30px;
+box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); cursor: pointer;
+transform-style: preserve-3d; transition: transform 1.2s cubic-bezier(0.18, 1.25, 0.4, 1), box-shadow 0.5s; z-index: 2; }
+.scroll.closed { height: 120px; overflow: hidden; transform: translateZ(20px); box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6); }
+.scroll.open { height: auto; min-height: 550px; transform: translateZ(0); box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3); cursor: default; }
+.scroll::before, .scroll::after { content: ''; position: absolute; height: 40px; left: 10px; right: 10px;
+background: linear-gradient(to right, #b89f7a 0%, #d6c2a3 15%, #d6c2a3 85%, #b89f7a 100%);
+border: 1px solid #a58c6a; z-index: 3; }
+.scroll::before { top: -20px; border-radius: 8px 8px 0 0; box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2); }
+.scroll::after { bottom: -20px; border-radius: 0 0 8px 8px; box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.2); }
+.scroll-content { position: relative; padding: 20px; background: #f8f1e5; border-radius: 5px;
+box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.1); color: #5a4632; font-size: 1.1rem;
+line-height: 1.6; font-family: 'Georgia', serif; overflow-y: auto; max-height: 500px; }
+.closed .scroll-content { opacity: 0; height: 0; overflow: hidden; }
+.open .scroll-content { opacity: 1; height: auto; transition: opacity 1s ease 0.5s; }
+.scroll-title { text-align: center; font-family: 'Georgia', serif; font-style: italic; color: #5a4632;
+font-size: 1.4rem; margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px dashed #b89f7a; }
+.message { margin-bottom: 20px; text-align: justify; }
+.sign-off { text-align: right; font-style: italic; margin-top: 30px; color: #7a6350; }
+.scroll-hint { text-align: center; margin-top: 20px; color: rgba(255, 255, 255, 0.7); font-style: italic;
+animation: pulse 2s infinite; opacity: 0; transition: opacity 0.5s; }
+.closed .scroll-hint { opacity: 1; }
+.keshi-text { margin-top: 40px; text-align: center; font-size: 1.2rem; color: #e94560;
+font-weight: 300; letter-spacing: 1px; opacity: 0; animation: fadeIn 2s forwards 2s; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes pulse { 0% { opacity: 0.5; } 50% { opacity: 1; } 100% { opacity: 0.5; } }
+footer { margin-top: 40px; text-align: center; color: rgba(255, 255, 255, 0.5); font-size: 0.9rem; }
+@media (max-width: 600px) {
+h1 { font-size: 1.8rem; }
+.scroll { padding: 20px; }
+.scroll-content { padding: 15px; font-size: 1rem; }
+.scroll-title { font-size: 1.2rem; }
+}
+</style>
+</head>
+<body>
+<header>
+<h1>A Message For You</h1>
+</header>
+
+<div class="scroll-container">
+<div class="scroll closed" id="scroll">
+<div class="scroll-content">
+<h2 class="scroll-title">With all the sincerity I have in my heart, this is for you</h2>
+<div class="message">
+<p>hi amiel, first of all, I might come off strong with this one because speaking out had always been my forte...</p>
+<p>For quite some time now, I may have fallen for you, cuevas. I like you a lot.</p>
+<p>please do know na i'm not expecting for you to reciprocate my feelings or anything, like really, u are not obliged to.🤞🏻 I just wanna let u know that someone admires u! That's all:)</p>
+</div>
+<div class="sign-off">
+<p>With sincerity,</p>
+<p>Someone who admires you</p>
+</div>
+</div>
+<div class="scroll-hint">Click to open</div>
+</div>
+</div>
+
+<div class="keshi-text">Inspired by Keshi's vibe ✨</div>
+
+<footer><p>Made with sincerity</p></footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+const scroll = document.getElementById('scroll');
+scroll.addEventListener('click', function() {
+if (scroll.classList.contains('closed')) {
+scroll.classList.remove('closed');
+scroll.classList.add('open');
+}
+});
+document.addEventListener('click', function(event) {
+if (scroll.classList.contains('open') && !scroll.contains(event.target)) {
+scroll.classList.remove('open');
+scroll.classList.add('closed');
+}
+});
+document.addEventListener('keydown', function(event) {
+if (event.key === 'Escape' && scroll.classList.contains('open')) {
+scroll.classList.remove('open');
+scroll.classList.add('closed');
+}
+});
+});
+</script>
+</body>
+</html>
